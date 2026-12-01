@@ -46,6 +46,7 @@
             --kpi-green: #00a65a;
             --kpi-red: #dd4b39;
             --kpi-purple: #8e44ad;
+            --kpi-dark-red: #96281b;
         }
 
         * { box-sizing: border-box; }
@@ -193,8 +194,8 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            padding: 12px 15px;
-            font-size: 13.5px;
+            padding: 11px 14px;
+            font-size: 13px;
             font-weight: 500;
             border: none;
             border-radius: 3px;
@@ -207,12 +208,12 @@
         .main-tab-btn .btn-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
         }
         .main-tab-btn .btn-left i {
             width: 18px;
             text-align: center;
-            font-size: 15px;
+            font-size: 14px;
         }
         .main-tab-btn .arrow-icon {
             font-size: 10px;
@@ -303,17 +304,6 @@
             color: #c0392b;
             border-color: #f5b7b1;
         }
-        .notif-circle {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: #1b6ca8;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
         .logout-top-btn {
             background: #dd4b39;
             color: white;
@@ -340,8 +330,8 @@
         /* CARDS KPI DO DASHBOARD */
         .kpi-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 14px;
             margin-bottom: 22px;
         }
         .kpi-card {
@@ -360,29 +350,30 @@
         .kpi-card.green { background-color: var(--kpi-green); }
         .kpi-card.red { background-color: var(--kpi-red); }
         .kpi-card.purple { background-color: var(--kpi-purple); }
+        .kpi-card.darkred { background-color: var(--kpi-dark-red); }
 
         .kpi-body {
-            padding: 16px 16px 10px 16px;
+            padding: 15px 15px 10px 15px;
             position: relative;
             z-index: 2;
         }
         .kpi-value {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
             line-height: 1.1;
             margin-bottom: 6px;
             display: block;
         }
         .kpi-label {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 500;
             opacity: 0.95;
         }
         .kpi-icon {
             position: absolute;
-            right: 14px;
-            top: 14px;
-            font-size: 50px;
+            right: 12px;
+            top: 12px;
+            font-size: 46px;
             opacity: 0.22;
             z-index: 1;
         }
@@ -636,7 +627,34 @@
         .product-card.amazon-card { border-top-color: var(--primary-amazon); }
         .product-card.fisica-card { border-top-color: var(--primary-fisica); }
 
-        .card-header { background: #f8f9fa; padding: 10px 15px; font-weight: 700; font-size: 13.5px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; color: #2c3e50; }
+        .card-header { background: #f8f9fa; padding: 9px 12px; font-weight: 700; font-size: 13px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; color: #2c3e50; gap: 6px; }
+        .card-header-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .card-header-controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .btn-order-move {
+            background: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            width: 22px;
+            height: 22px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .btn-order-move:hover:not(:disabled) {
+            background: #1b4f72;
+            color: #fff;
+            border-color: #1b4f72;
+        }
+        .btn-order-move:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
         .card-body { padding: 12px 15px; flex-grow: 1; }
         .input-group { margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
         .input-group label { font-size: 12px; color: #555; font-weight: 600; }
@@ -714,6 +732,8 @@
         .actions { display: flex; justify-content: space-between; margin-bottom: 15px; gap: 10px; flex-wrap: wrap; }
         .btn-action { background: #00a65a; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 13px; }
         .btn-action:hover { background: #008d4c; }
+        .btn-edit-row { background: #12a8e3; color: white; border: none; padding: 4px 8px; border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: 600; margin-right: 4px; }
+        .btn-edit-row:hover { background: #0e8fc2; }
         .btn-export { background: #f39c12; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 12.5px; }
         .btn-export:hover { background: #e08e0b; }
         .btn-reset { background: #dd4b39; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 12.5px; }
@@ -795,6 +815,10 @@
                 <span class="btn-left"><i class="fa-solid fa-calendar-days"></i> <span>Lucro Mensal</span></span>
                 <i class="fa-solid fa-angle-right arrow-icon"></i>
             </button>
+            <button class="main-tab-btn" onclick="switchMainTab('refunds', this, 'Reembolsos e Cancelamentos')">
+                <span class="btn-left"><i class="fa-solid fa-rotate-left"></i> <span>Reembolsos / Canc.</span></span>
+                <i class="fa-solid fa-angle-right arrow-icon"></i>
+            </button>
             <button class="main-tab-btn" onclick="switchMainTab('pricing', this, 'Precificação')">
                 <span class="btn-left"><i class="fa-solid fa-dollar-sign"></i> <span>Precificação</span></span>
                 <i class="fa-solid fa-angle-right arrow-icon"></i>
@@ -854,22 +878,33 @@
                     <div class="kpi-card orange">
                         <div class="kpi-body">
                             <span class="kpi-value" id="dash-imc">0,00%</span>
-                            <span class="kpi-label">IMC Médio (Período)</span>
+                            <span class="kpi-label">IMC Líquido (Pós-Reemb.)</span>
                         </div>
                         <i class="fa-solid fa-chart-column kpi-icon"></i>
                         <div class="kpi-footer">
-                            <span>Margem / Faturamento</span>
+                            <span>Margem Líq. / Faturamento</span>
                         </div>
                     </div>
 
                     <div class="kpi-card green">
                         <div class="kpi-body">
                             <span class="kpi-value" id="dash-lucro">R$ 0,00</span>
-                            <span class="kpi-label">Lucro Líquido Total</span>
+                            <span class="kpi-label">Lucro Pró-Labore (Líq.)</span>
                         </div>
                         <i class="fa-solid fa-thumbs-up kpi-icon"></i>
-                        <div class="kpi-footer" style="cursor:pointer;" onclick="switchMainTab('reports', document.querySelectorAll('.main-tab-btn')[7], 'Relatórios')">
-                            <span>Ver Relatórios <i class="fa-solid fa-circle-arrow-right"></i></span>
+                        <div class="kpi-footer" style="cursor:pointer;" onclick="switchMainTab('reports', document.querySelectorAll('.main-tab-btn')[8], 'Relatórios')">
+                            <span>Já descontado Reembolsos <i class="fa-solid fa-circle-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card darkred">
+                        <div class="kpi-body">
+                            <span class="kpi-value" id="dash-reembolsos-mes">R$ 0,00</span>
+                            <span class="kpi-label">Reembolsos / Canc. Mês</span>
+                        </div>
+                        <i class="fa-solid fa-rotate-left kpi-icon"></i>
+                        <div class="kpi-footer" style="cursor:pointer;" onclick="switchMainTab('refunds', document.querySelectorAll('.main-tab-btn')[4], 'Reembolsos e Cancelamentos')">
+                            <span>Lançar / Ver Reembolsos <i class="fa-solid fa-circle-arrow-right"></i></span>
                         </div>
                     </div>
 
@@ -879,7 +914,7 @@
                             <span class="kpi-label">CMV Total do Mês</span>
                         </div>
                         <i class="fa-solid fa-thumbs-down kpi-icon"></i>
-                        <div class="kpi-footer" style="cursor:pointer;" onclick="switchMainTab('suppliers', document.querySelectorAll('.main-tab-btn')[6], 'Fornecedores')">
+                        <div class="kpi-footer" style="cursor:pointer;" onclick="switchMainTab('suppliers', document.querySelectorAll('.main-tab-btn')[7], 'Fornecedores / Financeiro')">
                             <span>Fornecedores <i class="fa-solid fa-circle-arrow-right"></i></span>
                         </div>
                     </div>
@@ -992,7 +1027,7 @@
                 </div>
 
                 <div class="dash-bottom-pills">
-                    <button class="pill-coral" onclick="switchMainTab('reports', document.querySelectorAll('.main-tab-btn')[7], 'Relatórios')">Lançamentos (Período)</button>
+                    <button class="pill-coral" onclick="switchMainTab('reports', document.querySelectorAll('.main-tab-btn')[8], 'Relatórios')">Lançamentos (Período)</button>
                     <button class="pill-blue" onclick="switchMainTab('calc', document.querySelectorAll('.main-tab-btn')[2], 'Lucro Semanal')">Vendas ( Simulador Online )</button>
                 </div>
             </div>
@@ -1001,7 +1036,10 @@
             <div id="view-calc-monthly-prod" class="section-view">
                 <div class="panel-box">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                        <h3 style="margin:0;">Calculadora de Lucro Mensal (Produto a Produto)</h3>
+                        <div>
+                            <h3 style="margin:0;">Calculadora de Lucro Mensal (Produto a Produto)</h3>
+                            <small style="color:#64748b;">Use as setas <strong>↑</strong> e <strong>↓</strong> em cada card para personalizar a ordem dos produtos.</small>
+                        </div>
                         <div style="display:flex; gap:8px;">
                             <button class="btn-action" onclick="abrirModalSalvarRelatorio('mensal')">💾 Salvar Fechamento Mensal na Nuvem</button>
                             <button class="btn-reset" onclick="resetSubForm('monthly')">🗑️ Limpar</button>
@@ -1040,6 +1078,9 @@
 
             <!-- CALCULADORA SEMANAL -->
             <div id="view-calc" class="section-view">
+                <div class="panel-box" style="padding: 12px 18px; margin-bottom: 14px;">
+                    <small style="color:#64748b;">Dica: use as setas <strong>↑</strong> e <strong>↓</strong> em cada card de produto para definir sua ordem preferida nos cálculos.</small>
+                </div>
                 <div class="platform-tabs">
                     <button class="tab-btn active shopee" onclick="switchPlatform('shopee')">Shopee</button>
                     <button class="tab-btn tiktok" onclick="switchPlatform('tiktok')">TikTok Shop</button>
@@ -1083,7 +1124,10 @@
             <div id="view-calc-daily-prod" class="section-view">
                 <div class="panel-box">
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                        <h3 style="margin:0;">Calculadora de Lucro Diário (Produto a Produto)</h3>
+                        <div>
+                            <h3 style="margin:0;">Calculadora de Lucro Diário (Produto a Produto)</h3>
+                            <small style="color:#64748b;">Use as setas <strong>↑</strong> e <strong>↓</strong> em cada card para personalizar a ordem dos produtos.</small>
+                        </div>
                         <div style="display:flex; gap:8px;">
                             <button class="btn-action" onclick="abrirModalSalvarRelatorio('diario')">💾 Salvar Fechamento Diário na Nuvem</button>
                             <button class="btn-reset" onclick="resetSubForm('daily')">🗑️ Limpar</button>
@@ -1116,6 +1160,83 @@
                         <div class="con-item"><label>CMV</label><span id="res-daily-cmv">R$ 0,00</span></div>
                         <div class="con-item"><label>ADS</label><span id="res-daily-ads">R$ 0,00</span></div>
                         <div class="con-item" style="border: 2px solid #2ecc71;"><label>Lucro</label><span id="res-daily-lucro" style="color: #2ecc71;">R$ 0,00</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REEMBOLSOS E CANCELAMENTOS -->
+            <div id="view-refunds" class="section-view">
+                <div class="panel-box">
+                    <h3 style="margin-top:0; color:#96281b;"><i class="fa-solid fa-rotate-left"></i> Lançar Reembolso / Cancelamento</h3>
+                    <p style="font-size: 12px; color: #666; margin-top: -4px;">O <strong>Impacto no Lucro (Perda Líquida)</strong> é descontado automaticamente do lucro do mês no <strong>Painel</strong> para você ter precisão real do pró-labore.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px;">
+                        <div>
+                            <label style="font-size:12px; font-weight:600;">Data de Competência:</label>
+                            <input type="date" id="ref-date" class="form-control">
+                        </div>
+                        <div>
+                            <label style="font-size:12px; font-weight:600;">Tipo:</label>
+                            <select id="ref-type" class="form-control">
+                                <option value="Reembolso">Reembolso</option>
+                                <option value="Cancelamento">Cancelamento</option>
+                                <option value="Devolução">Devolução</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:12px; font-weight:600;">Marketplace:</label>
+                            <select id="ref-platform" class="form-control">
+                                <option value="shopee">Shopee</option>
+                                <option value="tiktok">TikTok Shop</option>
+                                <option value="mercadolivre">Mercado Livre</option>
+                                <option value="amazon">Amazon</option>
+                                <option value="fisica">Loja Física</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:12px; font-weight:600;">Produto (Opcional):</label>
+                            <select id="ref-product" class="form-control"></select>
+                        </div>
+                        <div>
+                            <label style="font-size:12px; font-weight:600;">Valor Pedido / Reembolsado (R$):</label>
+                            <input type="number" step="0.01" min="0" id="ref-order-val" class="form-control" value="0.00">
+                        </div>
+                        <div>
+                            <label style="font-size:12px; font-weight:600; color:#dd4b39;">Impacto no Lucro / Perda (R$):</label>
+                            <input type="number" step="0.01" min="0" id="ref-loss-val" class="form-control" value="0.00">
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:end;">
+                        <div>
+                            <label style="font-size:12px; font-weight:600;">Motivo / Observação:</label>
+                            <input type="text" id="ref-reason" class="form-control" style="margin-bottom:0;" placeholder="Ex: Cliente desistiu após envio, produto avariado, frete perdido...">
+                        </div>
+                        <button class="btn-reset" style="padding: 9px 18px; font-size: 13px;" onclick="adicionarReembolsoCancelamento()">➕ Registrar Impacto</button>
+                    </div>
+                </div>
+
+                <div class="panel-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                        <h3 style="margin:0;">Histórico de Reembolsos e Cancelamentos</h3>
+                        <div style="font-size:13px; font-weight:700; color:#96281b; background:#fdedec; padding:6px 12px; border-radius:6px; border:1px solid #f5b7b1;">
+                            Perda no Mês Atual: <span id="ref-total-mes-lbl">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Tipo</th>
+                                    <th>Marketplace</th>
+                                    <th>Produto</th>
+                                    <th>Valor Pedido</th>
+                                    <th style="color:#dd4b39;">Impacto no Lucro</th>
+                                    <th>Motivo</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="refunds-table-body"></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -1208,10 +1329,12 @@
                     <button class="btn-action" style="margin-top: 10px;" onclick="adicionarProduto()">➕ Cadastrar</button>
                 </div>
                 <div class="panel-box">
-                    <table>
-                        <thead><tr><th>Produto</th><th>Preço</th><th>CMV</th><th>Afiliado</th><th>Margem</th><th>Ações</th></tr></thead>
-                        <tbody id="produtos-table-body"></tbody>
-                    </table>
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead><tr><th>Produto</th><th>Preço</th><th>CMV</th><th>Afiliado</th><th>Margem</th><th>Ações</th></tr></thead>
+                            <tbody id="produtos-table-body"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
@@ -1242,6 +1365,42 @@
                     <button class="btn-action" style="margin-top: 20px;" onclick="salvarConfigTaxas()">💾 Salvar Configurações</button>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR PRODUTO (PREÇO, CMV, AFILIADO, MARGEM) -->
+<div id="modalEditarProduto" class="modal-overlay">
+    <div class="modal-content" style="max-width: 440px;">
+        <h3 style="margin-top:0; color:#1b4f72;">✏️ Editar Produto</h3>
+        <input type="hidden" id="edit-prod-id">
+        <div>
+            <label style="font-size:12.5px; font-weight:700; color:#333;">Nome do Produto:</label>
+            <input type="text" id="edit-prod-name" class="form-control" style="margin-top:4px;">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div>
+                <label style="font-size:12.5px; font-weight:700; color:#333;">Preço (R$):</label>
+                <input type="number" step="0.01" min="0" id="edit-prod-val" class="form-control" style="margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:12.5px; font-weight:700; color:#333;">CMV (R$):</label>
+                <input type="number" step="0.01" min="0" id="edit-prod-cmv" class="form-control" style="margin-top:4px;">
+            </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div>
+                <label style="font-size:12.5px; font-weight:700; color:#333;">Afiliado (R$):</label>
+                <input type="number" step="0.01" min="0" id="edit-prod-afiliado" class="form-control" style="margin-top:4px;">
+            </div>
+            <div>
+                <label style="font-size:12.5px; font-weight:700; color:#333;">Meta Margem (%):</label>
+                <input type="number" step="0.1" id="edit-prod-margin" class="form-control" style="margin-top:4px;">
+            </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+            <button type="button" class="btn-small" style="padding:8px 14px; font-size:12.5px; background:#7f8c8d;" onclick="fecharModalEditarProduto()">Cancelar</button>
+            <button type="button" class="btn-action" style="padding:8px 16px;" onclick="confirmarEdicaoProduto()">💾 Salvar Alterações</button>
         </div>
     </div>
 </div>
@@ -1293,9 +1452,11 @@
     let fechamentosDiarios = [];
     let fornecedoresDividas = [];
     let relatoriosSalvos = [];
+    let reembolsosCancelamentos = [];
     let subInputsData = { daily: {}, monthly: {} };
     let customLogoDataUrl = null;
     let tipoSalvamentoPendente = 'diario';
+    let mesesFechadosSessao = new Set();
     
     let modoConsolidado = {
         daily: 'nao_integrado',
@@ -1388,7 +1549,6 @@
         if (loginBox) loginBox.innerHTML = htmlLogo;
     }
 
-    // Salva a logo customizada apenas localmente para nunca estourar o limite de 1 MB do Firestore
     window.carregarLogoCustomizada = function(event) {
         const file = event.target.files[0];
         if (!file) return;
@@ -1600,6 +1760,9 @@
         if (savedLocalLogo) customLogoDataUrl = savedLocalLogo;
         renderizarLogoMarca();
 
+        const refDateInp = document.getElementById('ref-date');
+        if (refDateInp) refDateInp.value = formatarChaveDataISO(new Date());
+
         const savedUser = localStorage.getItem('dre_cloud_user');
         if (savedUser) {
             currentUserId = savedUser;
@@ -1610,7 +1773,6 @@
         }
     });
 
-    // Salva no Firestore sem enviar a imagem Base64 pesada (evita erro de limite 1 MB do Firestore)
     async function salvarCloud(mostrarAlertaErro = false) {
         if (!currentUserId) return false;
         const inputsSemana = {};
@@ -1625,6 +1787,7 @@
                 diarios: fechamentosDiarios,
                 fornecedores: fornecedoresDividas,
                 relatorios: relatoriosSalvos,
+                reembolsos: reembolsosCancelamentos,
                 inputsSemana: inputsSemana,
                 subInputsData: subInputsData,
                 configTaxas: configuracoesTaxas,
@@ -1703,6 +1866,7 @@
                 fechamentosDiarios = data.diarios || [];
                 fornecedoresDividas = data.fornecedores || [];
                 relatoriosSalvos = data.relatorios || [];
+                reembolsosCancelamentos = data.reembolsos || [];
                 subInputsData = data.subInputsData || { daily: {}, monthly: {} };
                 if(data.configTaxas) configuracoesTaxas = data.configTaxas;
                 if(data.inputsSemana) savedInputsSemana = data.inputsSemana;
@@ -2039,6 +2203,7 @@
         });
         renderProductsTable();
         popularSelectProdutos();
+        renderRefundsTable();
         carregarRelatoriosSalvos();
         renderSuppliersTable();
         calcularTudo();
@@ -2059,17 +2224,80 @@
         }
         if(tabId === 'dashboard') atualizarDashboardMensal();
         if(tabId === 'pricing') calcularPrecoSugerido();
+        if(tabId === 'refunds') renderRefundsTable();
+    }
+
+    // Reordena produtos mantendo os valores digitados nos cards atuais
+    window.moverProdutoOrdem = function(prodId, direcao) {
+        const idx = produtosBase.findIndex(p => parseInt(p.id) === parseInt(prodId));
+        if (idx === -1) return;
+        const novoIdx = idx + direcao;
+        if (novoIdx < 0 || novoIdx >= produtosBase.length) return;
+
+        capturarSubInputsEstado();
+        const inputsSemanaSnapshot = {};
+        document.querySelectorAll('#view-calc .product-card').forEach(card => {
+            const idC = card.querySelector('.inp-unidades')?.getAttribute('data-id');
+            const platC = card.querySelector('.inp-unidades')?.getAttribute('data-plat');
+            if (idC && platC) {
+                inputsSemanaSnapshot[`${platC}_${idC}`] = {
+                    unidades: card.querySelector('.inp-unidades')?.value ?? 0,
+                    valor: card.querySelector('.inp-valor')?.value ?? 0,
+                    cmv: card.querySelector('.inp-cmv')?.value ?? 0,
+                    afiliado: card.querySelector('.inp-afiliado')?.value ?? 0,
+                    ads: card.querySelector('.inp-ads')?.value ?? 0,
+                    cupons: card.querySelector('.inp-cupons')?.value ?? 0
+                };
+            }
+        });
+
+        const temp = produtosBase[idx];
+        produtosBase[idx] = produtosBase[novoIdx];
+        produtosBase[novoIdx] = temp;
+
+        listaPlataformas.forEach(p => {
+            renderCards(p);
+            renderSubCalculators('daily', p);
+            renderSubCalculators('monthly', p);
+        });
+
+        document.querySelectorAll('#view-calc .product-card').forEach(card => {
+            const idC = card.querySelector('.inp-unidades')?.getAttribute('data-id');
+            const platC = card.querySelector('.inp-unidades')?.getAttribute('data-plat');
+            const snap = inputsSemanaSnapshot[`${platC}_${idC}`];
+            if (snap) {
+                card.querySelector('.inp-unidades').value = snap.unidades;
+                card.querySelector('.inp-valor').value = snap.valor;
+                card.querySelector('.inp-cmv').value = snap.cmv;
+                card.querySelector('.inp-afiliado').value = snap.afiliado;
+                card.querySelector('.inp-ads').value = snap.ads;
+                card.querySelector('.inp-cupons').value = snap.cupons;
+            }
+        });
+
+        restaurarSubInputsEstado();
+        calcularTudo();
+        salvarCloud();
     }
 
     function renderCards(platform) {
         const container = document.getElementById(`${platform}-container`);
         if (!container) return;
         container.innerHTML = '';
-        produtosBase.forEach(prod => {
+        produtosBase.forEach((prod, idx) => {
+            const isFirst = idx === 0;
+            const isLast = idx === produtosBase.length - 1;
             const card = document.createElement('div');
             card.className = `product-card ${platform}-card`;
             card.innerHTML = `
-                <div class="card-header"><span>${prod.nome}</span><span style="font-size:11px; color:#7f8c8d;">Meta: ${prod.margem}%</span></div>
+                <div class="card-header">
+                    <span class="card-header-title" title="${prod.nome}">${prod.nome}</span>
+                    <div class="card-header-controls">
+                        <span style="font-size:11px; color:#7f8c8d; margin-right:2px;">${prod.margem}%</span>
+                        <button type="button" class="btn-order-move" title="Mover para cima" ${isFirst ? 'disabled' : ''} onclick="moverProdutoOrdem(${prod.id}, -1)">↑</button>
+                        <button type="button" class="btn-order-move" title="Mover para baixo" ${isLast ? 'disabled' : ''} onclick="moverProdutoOrdem(${prod.id}, 1)">↓</button>
+                    </div>
+                </div>
                 <div class="card-body">
                     <div class="input-group"><label>Unid.:</label><input type="number" min="0" value="0" class="inp-unidades" data-id="${prod.id}" data-plat="${platform}"></div>
                     <div class="input-group"><label>Valor (R$):</label><input type="number" step="0.01" min="0" value="${prod.preco.toFixed(2)}" class="inp-valor" data-id="${prod.id}" data-plat="${platform}"></div>
@@ -2098,11 +2326,20 @@
         const container = document.getElementById(`${tipo}-prod-${platform}-container`);
         if (!container) return;
         container.innerHTML = '';
-        produtosBase.forEach(prod => {
+        produtosBase.forEach((prod, idx) => {
+            const isFirst = idx === 0;
+            const isLast = idx === produtosBase.length - 1;
             const card = document.createElement('div');
             card.className = `product-card ${platform}-card`;
             card.innerHTML = `
-                <div class="card-header"><span>${prod.nome}</span><span style="font-size:11px; color:#7f8c8d;">Meta: ${prod.margem}%</span></div>
+                <div class="card-header">
+                    <span class="card-header-title" title="${prod.nome}">${prod.nome}</span>
+                    <div class="card-header-controls">
+                        <span style="font-size:11px; color:#7f8c8d; margin-right:2px;">${prod.margem}%</span>
+                        <button type="button" class="btn-order-move" title="Mover para cima" ${isFirst ? 'disabled' : ''} onclick="moverProdutoOrdem(${prod.id}, -1)">↑</button>
+                        <button type="button" class="btn-order-move" title="Mover para baixo" ${isLast ? 'disabled' : ''} onclick="moverProdutoOrdem(${prod.id}, 1)">↓</button>
+                    </div>
+                </div>
                 <div class="card-body">
                     <div class="input-group"><label>Unid. Vendidas:</label><input type="number" min="0" value="0" class="sub-unidades" data-id="${prod.id}" data-tipo="${tipo}" data-plat="${platform}"></div>
                     <div class="input-group"><label>Valor Unit. (R$):</label><input type="number" step="0.01" min="0" value="${prod.preco.toFixed(2)}" class="sub-valor" data-id="${prod.id}" data-tipo="${tipo}" data-plat="${platform}"></div>
@@ -2409,6 +2646,92 @@
         document.body.removeChild(link);
     }
 
+    function obterPerdaReembolsosMes(anoNum, mesNum) {
+        if (!Array.isArray(reembolsosCancelamentos)) return 0;
+        return reembolsosCancelamentos.reduce((acc, item) => {
+            const d = extrairDataCompetenciaRelatorio({ competencia: item.data, id: item.id });
+            if (d && d.getFullYear() === anoNum && (d.getMonth() + 1) === mesNum) {
+                return acc + (typeof item.impactoLucro === 'number' ? item.impactoLucro : parseBRL(item.impactoLucro));
+            }
+            return acc;
+        }, 0);
+    }
+
+    window.adicionarReembolsoCancelamento = async function() {
+        const dataRef = document.getElementById('ref-date').value;
+        const tipoRef = document.getElementById('ref-type').value;
+        const platRef = document.getElementById('ref-platform').value;
+        const prodSelect = document.getElementById('ref-product');
+        const prodNome = prodSelect.options[prodSelect.selectedIndex]?.text || 'Geral';
+        const valorPedido = parseFloat(document.getElementById('ref-order-val').value) || 0;
+        const impactoLucro = parseFloat(document.getElementById('ref-loss-val').value) || 0;
+        const motivo = document.getElementById('ref-reason').value.trim();
+
+        if (!dataRef || impactoLucro <= 0) {
+            alert("Informe a data e um valor de Impacto no Lucro maior que zero.");
+            return;
+        }
+
+        reembolsosCancelamentos.push({
+            id: Date.now(),
+            data: dataRef,
+            tipo: tipoRef,
+            plataforma: platRef,
+            produto: prodNome,
+            valorPedido,
+            impactoLucro,
+            motivo: motivo || '-'
+        });
+
+        document.getElementById('ref-order-val').value = '0.00';
+        document.getElementById('ref-loss-val').value = '0.00';
+        document.getElementById('ref-reason').value = '';
+
+        await salvarCloud(true);
+        renderRefundsTable();
+        atualizarDashboardMensal();
+    }
+
+    window.removerReembolsoCancelamento = async function(id) {
+        reembolsosCancelamentos = reembolsosCancelamentos.filter(r => String(r.id) !== String(id));
+        await salvarCloud(true);
+        renderRefundsTable();
+        atualizarDashboardMensal();
+    }
+
+    function renderRefundsTable() {
+        const tbody = document.getElementById('refunds-table-body');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        const hoje = new Date();
+        const perdaMes = obterPerdaReembolsosMes(hoje.getFullYear(), hoje.getMonth() + 1);
+        const elMes = document.getElementById('ref-total-mes-lbl');
+        if (elMes) elMes.innerText = formatBRL(perdaMes);
+
+        if (!reembolsosCancelamentos || reembolsosCancelamentos.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#7f8c8d;">Nenhum reembolso ou cancelamento lançado.</td></tr>`;
+            return;
+        }
+
+        reembolsosCancelamentos.slice().reverse().forEach(item => {
+            const valPed = typeof item.valorPedido === 'number' ? item.valorPedido : parseBRL(item.valorPedido);
+            const valImp = typeof item.impactoLucro === 'number' ? item.impactoLucro : parseBRL(item.impactoLucro);
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${item.data}</strong></td>
+                    <td>${item.tipo}</td>
+                    <td>${nomesPlataformas[item.plataforma] || item.plataforma}</td>
+                    <td>${item.produto || 'Geral'}</td>
+                    <td>${formatBRL(valPed)}</td>
+                    <td style="color:#dd4b39; font-weight:bold;">- ${formatBRL(valImp)}</td>
+                    <td>${item.motivo || '-'}</td>
+                    <td><button class="btn-small" onclick="removerReembolsoCancelamento('${item.id}')">Excluir</button></td>
+                </tr>
+            `;
+        });
+    }
+
     function construirSeriesPorPeriodoCompetencia(periodoStr) {
         const tipoUnidade = periodoStr.slice(-1);
         const qtd = parseInt(periodoStr.slice(0, -1), 10) || 7;
@@ -2442,6 +2765,18 @@
                     maiorDataEncontrada = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0);
                 }
             });
+
+            if (Array.isArray(reembolsosCancelamentos)) {
+                reembolsosCancelamentos.forEach(ref => {
+                    const d = extrairDataCompetenciaRelatorio({ competencia: ref.data, id: ref.id });
+                    if (!d) return;
+                    const chaveDia = formatarChaveDataISO(d);
+                    if (mapaPorDia[chaveDia]) {
+                        const perda = typeof ref.impactoLucro === 'number' ? ref.impactoLucro : parseBRL(ref.impactoLucro);
+                        mapaPorDia[chaveDia].lucro -= perda;
+                    }
+                });
+            }
 
             const dataBaseFim = maiorDataEncontrada || new Date();
 
@@ -2495,6 +2830,8 @@
                     cmv += v.cmv;
                     un += v.un;
                 });
+
+                lucro -= obterPerdaReembolsosMes(anoAlvo, mesAlvo);
 
                 const imcNum = fat > 0 ? parseFloat(((lucro / fat) * 100).toFixed(2)) : 0;
                 valoresExtraidos.push({ fat, lucro, ads, cmv, un, imcNum });
@@ -2689,25 +3026,30 @@
             listaParaSomar = mensaisMes;
         }
 
-        let somaUnidades = 0, somaFaturamento = 0, somaCmv = 0, somaLucro = 0, somaAdsMes = 0;
+        let somaUnidades = 0, somaFaturamento = 0, somaCmv = 0, somaLucroBrutoMes = 0, somaAdsMes = 0;
 
         listaParaSomar.forEach(rel => {
             const vals = extrairValoresRelatorio(rel);
             somaUnidades += vals.un;
             somaFaturamento += vals.fat;
-            somaLucro += vals.lucro;
+            somaLucroBrutoMes += vals.lucro;
             somaCmv += vals.cmv;
             somaAdsMes += vals.ads;
         });
 
-        let imcMensal = somaFaturamento > 0 ? (somaLucro / somaFaturamento) * 100 : 0;
+        const perdaReembolsos = obterPerdaReembolsosMes(anoNum, mesNum);
+        const lucroLiquidoProLabore = somaLucroBrutoMes - perdaReembolsos;
+
+        let imcMensal = somaFaturamento > 0 ? (lucroLiquidoProLabore / somaFaturamento) * 100 : 0;
         document.getElementById('dash-unidades').innerText = somaUnidades;
         const elQtdLanc = document.getElementById('dash-qtd-lancamentos');
         if (elQtdLanc) elQtdLanc.innerText = listaParaSomar.length;
 
         document.getElementById('dash-faturamento').innerText = formatBRL(somaFaturamento);
         document.getElementById('dash-cmv').innerText = formatBRL(somaCmv);
-        document.getElementById('dash-lucro').innerText = formatBRL(somaLucro);
+        document.getElementById('dash-lucro').innerText = formatBRL(lucroLiquidoProLabore);
+        const elRefDash = document.getElementById('dash-reembolsos-mes');
+        if (elRefDash) elRefDash.innerText = formatBRL(perdaReembolsos);
         document.getElementById('dash-imc').innerText = imcMensal.toFixed(2) + '%';
 
         atualizarCardAdsDiaPainel();
@@ -2728,7 +3070,7 @@
                         : `<span class="badge-venda">LUCRO</span>`;
 
                     miniListEl.innerHTML += `
-                        <tr style="cursor:pointer;" onclick="abrirRelatorioDetalhado(${r.id})">
+                        <tr style="cursor:pointer;" onclick="abrirRelatorioDetalhado('${r.id}')">
                             <td><strong>${r.competencia || r.nome}</strong><br><span style="font-size:11px; color:#777;">${r.loja} • Fat: ${formatBRL(vals.fat)} • ADS: ${formatBRL(vals.ads)}</span></td>
                             <td style="text-align:right; font-weight:700; color:${corLucro};">${formatBRL(vals.lucro)}</td>
                             <td style="text-align:right;">${badgeHtml}</td>
@@ -2771,7 +3113,6 @@
         return `${formatarChaveDataISO(segunda)} a ${formatarChaveDataISO(domingo)}`;
     }
 
-    // Abre modal dedicado para salvar relatório com seletor de data (com botão rápido "Ontem")
     window.abrirModalSalvarRelatorio = function(tipo) {
         tipoSalvamentoPendente = tipo;
         const modal = document.getElementById('modalSalvarRelatorio');
@@ -2783,7 +3124,6 @@
             titleEl.innerText = '💾 Salvar Fechamento Diário';
             dateGroup.style.display = 'block';
             textGroup.style.display = 'none';
-            // Sugere a data de ontem por padrão se for de manhã, ou hoje
             const ontem = new Date();
             ontem.setDate(ontem.getDate() - 1);
             document.getElementById('modal-save-date-input').value = formatarChaveDataISO(ontem);
@@ -2988,7 +3328,7 @@
     }
 
     window.abrirRelatorioDetalhado = function(id) {
-        const rel = relatoriosSalvos.find(r => r.id === id);
+        const rel = relatoriosSalvos.find(r => String(r.id) === String(id));
         if (!rel) return;
         document.getElementById('modal-titulo-rel').innerText = `Relatório: ${rel.nome} (Ref: ${rel.competencia || 'N/A'})`;
         document.getElementById('modalRelatorioFechado').style.display = 'flex';
@@ -3010,7 +3350,95 @@
 
     window.fecharModalRelatorio = function() { document.getElementById('modalRelatorioFechado').style.display = 'none'; }
 
+    function verificarEFecharMesesAnteriores() {
+        if (!Array.isArray(relatoriosSalvos) || relatoriosSalvos.length === 0) return;
+
+        const hoje = new Date();
+        const chaveMesAtual = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
+
+        const diariosPorMes = {};
+        relatoriosSalvos.forEach(rel => {
+            if (rel.tipo !== 'diario') return;
+            const dataComp = extrairDataCompetenciaRelatorio(rel);
+            if (!dataComp) return;
+
+            const chaveMes = `${dataComp.getFullYear()}-${String(dataComp.getMonth() + 1).padStart(2, '0')}`;
+            if (chaveMes >= chaveMesAtual) return;
+
+            if (!diariosPorMes[chaveMes]) diariosPorMes[chaveMes] = [];
+            diariosPorMes[chaveMes].push(rel);
+        });
+
+        let gerouNovoMensal = false;
+
+        Object.keys(diariosPorMes).sort().forEach(chaveMes => {
+            const idAuto = `mensal_auto_${chaveMes}`;
+            const jaExisteMensal = relatoriosSalvos.some(r =>
+                r.tipo === 'mensal' && (String(r.id) === idAuto || r.competencia === chaveMes)
+            );
+
+            if (jaExisteMensal || mesesFechadosSessao.has(chaveMes)) return;
+            mesesFechadosSessao.add(chaveMes);
+
+            const listaDiarios = diariosPorMes[chaveMes];
+            let somaUn = 0, somaFat = 0, somaCmv = 0, somaAds = 0, somaLucro = 0;
+            const mapaProdutos = {};
+
+            listaDiarios.forEach(rel => {
+                const vals = extrairValoresRelatorio(rel);
+                somaUn += vals.un;
+                somaFat += vals.fat;
+                somaCmv += vals.cmv;
+                somaAds += vals.ads;
+                somaLucro += vals.lucro;
+
+                if (Array.isArray(rel.detalhesProdutos)) {
+                    rel.detalhesProdutos.forEach(p => {
+                        const nomeP = p.nome || 'Produto';
+                        if (!mapaProdutos[nomeP]) {
+                            mapaProdutos[nomeP] = { nome: nomeP, unidades: 0, faturamento: 0, ads: 0, margem: 0 };
+                        }
+                        mapaProdutos[nomeP].unidades += parseFloat(p.unidades) || 0;
+                        mapaProdutos[nomeP].faturamento += typeof p.faturamento === 'number' ? p.faturamento : parseBRL(p.faturamento);
+                        mapaProdutos[nomeP].ads += typeof p.ads === 'number' ? p.ads : parseBRL(p.ads);
+                        mapaProdutos[nomeP].margem += typeof p.margem === 'number' ? p.margem : parseBRL(p.margem);
+                    });
+                }
+            });
+
+            const detalhesConsolidados = Object.values(mapaProdutos).map(item => ({
+                ...item,
+                imc: item.faturamento > 0 ? (item.margem / item.faturamento) * 100 : 0
+            }));
+
+            const imcMes = somaFat > 0 ? (somaLucro / somaFat) * 100 : 0;
+
+            relatoriosSalvos.push({
+                id: idAuto,
+                tipo: 'mensal',
+                nome: `Fechamento Mensal Automático (${chaveMes})`,
+                competencia: chaveMes,
+                data: new Date().toLocaleString('pt-BR'),
+                loja: 'CONSOLIDADO DIÁRIOS',
+                unidades: somaUn,
+                faturamento: formatBRL(somaFat),
+                cmv: formatBRL(somaCmv),
+                ads: formatBRL(somaAds),
+                margem: formatBRL(somaLucro),
+                imc: imcMes.toFixed(2) + '%',
+                detalhesProdutos: detalhesConsolidados
+            });
+
+            gerouNovoMensal = true;
+        });
+
+        if (gerouNovoMensal && currentUserId) {
+            salvarCloud(false);
+        }
+    }
+
     function carregarRelatoriosSalvos() {
+        verificarEFecharMesesAnteriores();
         const containerDiarios = document.getElementById('reports-diarios-container');
         const containerSemanais = document.getElementById('reports-semanais-container');
         const containerMensais = document.getElementById('reports-mensais-container');
@@ -3027,7 +3455,7 @@
             listDiarios.forEach(r => {
                 const vals = extrairValoresRelatorio(r);
                 const corMg = vals.lucro >= 0 ? '#00a65a' : '#dd4b39';
-                htmlDiarios += `<tr><td><strong>${r.nome}</strong></td><td style="color:#12a8e3; font-weight:bold;">${r.competencia || '-'}</td><td>${r.loja}</td><td>${r.unidades}</td><td>${formatBRL(vals.fat)}</td><td style="color:#d35400; font-weight:bold;">${formatBRL(vals.ads)}</td><td style="color:${corMg}; font-weight:bold;">${formatBRL(vals.lucro)}</td><td style="color:#f39c12; font-weight:bold;">${r.imc || '0,00%'}</td><td><button class="btn-action" style="padding:4px 8px;" onclick="abrirRelatorioDetalhado(${r.id})">Ver</button> <button class="btn-small" onclick="deletarRelatorio(${r.id})">Excluir</button></td></tr>`;
+                htmlDiarios += `<tr><td><strong>${r.nome}</strong></td><td style="color:#12a8e3; font-weight:bold;">${r.competencia || '-'}</td><td>${r.loja}</td><td>${r.unidades}</td><td>${formatBRL(vals.fat)}</td><td style="color:#d35400; font-weight:bold;">${formatBRL(vals.ads)}</td><td style="color:${corMg}; font-weight:bold;">${formatBRL(vals.lucro)}</td><td style="color:#f39c12; font-weight:bold;">${r.imc || '0,00%'}</td><td><button class="btn-action" style="padding:4px 8px;" onclick="abrirRelatorioDetalhado('${r.id}')">Ver</button> <button class="btn-small" onclick="deletarRelatorio('${r.id}')">Excluir</button></td></tr>`;
             });
             htmlDiarios += `</tbody></table>`;
         }
@@ -3038,7 +3466,7 @@
             listSemanais.forEach(r => {
                 const vals = extrairValoresRelatorio(r);
                 const corMg = vals.lucro >= 0 ? '#00a65a' : '#dd4b39';
-                htmlSemanais += `<tr><td><strong>${r.nome}</strong></td><td style="color:#00a65a; font-weight:bold;">${r.competencia || '-'}</td><td>${r.loja}</td><td>${r.unidades}</td><td>${formatBRL(vals.fat)}</td><td style="color:#d35400; font-weight:bold;">${formatBRL(vals.ads)}</td><td style="color:${corMg}; font-weight:bold;">${formatBRL(vals.lucro)}</td><td style="color:#f39c12; font-weight:bold;">${r.imc || '0,00%'}</td><td><button class="btn-action" style="padding:4px 8px;" onclick="abrirRelatorioDetalhado(${r.id})">Ver</button> <button class="btn-small" onclick="deletarRelatorio(${r.id})">Excluir</button></td></tr>`;
+                htmlSemanais += `<tr><td><strong>${r.nome}</strong></td><td style="color:#00a65a; font-weight:bold;">${r.competencia || '-'}</td><td>${r.loja}</td><td>${r.unidades}</td><td>${formatBRL(vals.fat)}</td><td style="color:#d35400; font-weight:bold;">${formatBRL(vals.ads)}</td><td style="color:${corMg}; font-weight:bold;">${formatBRL(vals.lucro)}</td><td style="color:#f39c12; font-weight:bold;">${r.imc || '0,00%'}</td><td><button class="btn-action" style="padding:4px 8px;" onclick="abrirRelatorioDetalhado('${r.id}')">Ver</button> <button class="btn-small" onclick="deletarRelatorio('${r.id}')">Excluir</button></td></tr>`;
             });
             htmlSemanais += `</tbody></table>`;
         }
@@ -3049,7 +3477,7 @@
             listMensais.forEach(r => {
                 const vals = extrairValoresRelatorio(r);
                 const corMg = vals.lucro >= 0 ? '#00a65a' : '#dd4b39';
-                htmlMensais += `<tr><td><strong>${r.nome}</strong></td><td style="color:#f39c12; font-weight:bold;">${r.competencia || '-'}</td><td>${r.loja}</td><td>${r.unidades}</td><td>${formatBRL(vals.fat)}</td><td style="color:#d35400; font-weight:bold;">${formatBRL(vals.ads)}</td><td style="color:${corMg}; font-weight:bold;">${formatBRL(vals.lucro)}</td><td style="color:#f39c12; font-weight:bold;">${r.imc || '0,00%'}</td><td><button class="btn-action" style="padding:4px 8px;" onclick="abrirRelatorioDetalhado(${r.id})">Ver</button> <button class="btn-small" onclick="deletarRelatorio(${r.id})">Excluir</button></td></tr>`;
+                htmlMensais += `<tr><td><strong>${r.nome}</strong></td><td style="color:#f39c12; font-weight:bold;">${r.competencia || '-'}</td><td>${r.loja}</td><td>${r.unidades}</td><td>${formatBRL(vals.fat)}</td><td style="color:#d35400; font-weight:bold;">${formatBRL(vals.ads)}</td><td style="color:${corMg}; font-weight:bold;">${formatBRL(vals.lucro)}</td><td style="color:#f39c12; font-weight:bold;">${r.imc || '0,00%'}</td><td><button class="btn-action" style="padding:4px 8px;" onclick="abrirRelatorioDetalhado('${r.id}')">Ver</button> <button class="btn-small" onclick="deletarRelatorio('${r.id}')">Excluir</button></td></tr>`;
             });
             htmlMensais += `</tbody></table>`;
         }
@@ -3060,7 +3488,7 @@
     }
 
     window.deletarRelatorio = function(id) {
-        relatoriosSalvos = relatoriosSalvos.filter(r => r.id !== id);
+        relatoriosSalvos = relatoriosSalvos.filter(r => String(r.id) !== String(id));
         salvarCloud(true);
         carregarRelatoriosSalvos();
         atualizarDashboardMensal();
@@ -3068,14 +3496,26 @@
 
     function popularSelectProdutos() {
         const select = document.getElementById('price-product');
-        if (!select) return;
-        select.innerHTML = '';
-        produtosBase.forEach(prod => {
-            const opt = document.createElement('option');
-            opt.value = prod.id; opt.innerText = prod.nome;
-            select.appendChild(opt);
-        });
-        carregarDadosProdutoPreco();
+        const refSelect = document.getElementById('ref-product');
+
+        if (select) {
+            select.innerHTML = '';
+            produtosBase.forEach(prod => {
+                const opt = document.createElement('option');
+                opt.value = prod.id; opt.innerText = prod.nome;
+                select.appendChild(opt);
+            });
+            carregarDadosProdutoPreco();
+        }
+
+        if (refSelect) {
+            refSelect.innerHTML = '<option value="0">Geral / Pedido Completo</option>';
+            produtosBase.forEach(prod => {
+                const opt = document.createElement('option');
+                opt.value = prod.id; opt.innerText = prod.nome;
+                refSelect.appendChild(opt);
+            });
+        }
     }
 
     window.carregarDadosProdutoPreco = function() {
@@ -3208,7 +3648,7 @@
     }
 
     window.adicionarProduto = function() {
-        const nome = document.getElementById('new-prod-name').value;
+        const nome = document.getElementById('new-prod-name').value.trim();
         const preco = parseFloat(document.getElementById('new-prod-val').value) || 0;
         const cmv = parseFloat(document.getElementById('new-prod-cmv').value) || 0;
         const afiliado = parseFloat(document.getElementById('new-prod-afiliado').value) || 0;
@@ -3229,12 +3669,70 @@
         calcularPrecoSugerido();
     }
 
+    window.abrirModalEditarProduto = function(id) {
+        const prod = produtosBase.find(p => parseInt(p.id) === parseInt(id));
+        if (!prod) return;
+        document.getElementById('edit-prod-id').value = prod.id;
+        document.getElementById('edit-prod-name').value = prod.nome;
+        document.getElementById('edit-prod-val').value = (prod.preco || 0).toFixed(2);
+        document.getElementById('edit-prod-cmv').value = (prod.cmv || 0).toFixed(2);
+        document.getElementById('edit-prod-afiliado').value = (prod.afiliado || 0).toFixed(2);
+        document.getElementById('edit-prod-margin').value = prod.margem !== undefined ? prod.margem : 30;
+        document.getElementById('modalEditarProduto').style.display = 'flex';
+    }
+
+    window.fecharModalEditarProduto = function() {
+        document.getElementById('modalEditarProduto').style.display = 'none';
+    }
+
+    window.confirmarEdicaoProduto = async function() {
+        const id = parseInt(document.getElementById('edit-prod-id').value);
+        const nome = document.getElementById('edit-prod-name').value.trim();
+        const preco = parseFloat(document.getElementById('edit-prod-val').value) || 0;
+        const cmv = parseFloat(document.getElementById('edit-prod-cmv').value) || 0;
+        const afiliado = parseFloat(document.getElementById('edit-prod-afiliado').value) || 0;
+        const margem = parseFloat(document.getElementById('edit-prod-margin').value) || 0;
+
+        if (!nome) {
+            alert("Digite o nome do produto.");
+            return;
+        }
+
+        const idx = produtosBase.findIndex(p => parseInt(p.id) === id);
+        if (idx === -1) return;
+
+        produtosBase[idx] = {
+            ...produtosBase[idx],
+            nome,
+            preco,
+            cmv,
+            afiliado,
+            margem
+        };
+
+        fecharModalEditarProduto();
+        await salvarCloud(true);
+
+        listaPlataformas.forEach(p => {
+            renderCards(p);
+            renderSubCalculators('daily', p);
+            renderSubCalculators('monthly', p);
+        });
+        renderProductsTable();
+        popularSelectProdutos();
+        renderizarTelaConfig();
+        calcularTudo();
+        calcularSubProd('daily');
+        calcularSubProd('monthly');
+        calcularPrecoSugerido();
+    }
+
     function renderProductsTable() {
         const tbody = document.getElementById('produtos-table-body');
         if (!tbody) return;
         tbody.innerHTML = '';
         produtosBase.forEach(prod => {
-            tbody.innerHTML += `<tr><td>${prod.nome}</td><td>${formatBRL(prod.preco)}</td><td>${formatBRL(prod.cmv)}</td><td style="color:#f39c12;">${formatBRL(prod.afiliado || 0)}</td><td>${prod.margem}%</td><td><button class="btn-small" onclick="removerProduto(${prod.id})">Excluir</button></td></tr>`;
+            tbody.innerHTML += `<tr><td><strong>${prod.nome}</strong></td><td>${formatBRL(prod.preco)}</td><td>${formatBRL(prod.cmv)}</td><td style="color:#f39c12;">${formatBRL(prod.afiliado || 0)}</td><td>${prod.margem}%</td><td><button class="btn-edit-row" onclick="abrirModalEditarProduto(${prod.id})">Editar</button><button class="btn-small" onclick="removerProduto(${prod.id})">Excluir</button></td></tr>`;
         });
     }
 
